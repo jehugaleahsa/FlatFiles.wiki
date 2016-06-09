@@ -15,3 +15,5 @@ A lot of the code in FlatFiles and the unit tests dealt with encodings. That's b
 `StringReader` and `StringWriter` allow me to expose strings using the `TextReader` and `TextWriter` interfaces. Under the hood, FlatFiles was wrapping a `Stream` in a `StreamReader` or `StreamWriter`, which also implements `TextReader` and `TextWriter`, respectively. I was able to switch the underlying code to use `TextReader` and `TextWriter`. Now I had a common interface for working with `Stream`s or `String`s.
 
 Once I had the `TextReader` and `TextWriter` implementations in place, I realized there was another benefit to moving the responsibility for managing lifetimes outside of the readers and writers. My code no longer had to deal with `IDisposable` and I didn't have to worry about encodings either. This dramatically simplified the FlatFiles codebase. It also allows the Type Mapper's `Read` method to read values on-demand rather than all up-front in memory.
+
+I removed the `ISeparatedValueTypeWriter` and `IFixedLengthTypeWriter` interfaces. They only served a single purpose: writing anonymous types. Otherwise, they were just thin wrappers around the type mappers.
