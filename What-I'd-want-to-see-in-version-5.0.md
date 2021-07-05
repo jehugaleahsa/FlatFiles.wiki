@@ -8,7 +8,7 @@ For the most part, I am really happy with where this project is. Maintenance is 
 2. Rework the type mapping code emission logic.
 3. Expose a unopinionated separated value parser that just returns `string[]`.
 4. Rename classes containing `SeparatedValue` with `Delimited`. So, for example, `SeparatedValueReader` would become `DelimitedReader`.
-5. Make sure configuration objects are immutable _or_ make sure changes don't affect reader/writer behavior after creation.
+5. Make sure schema/configuration objects are immutable _or_ make sure changes don't affect reader/writer behavior after creation.
 6. Reorganize unit tests.
 7. Update to the minimal .NET Framework/Standard version supporting needed dependencies.
 
