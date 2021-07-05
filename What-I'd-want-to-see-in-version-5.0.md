@@ -11,6 +11,7 @@ For the most part, I am really happy with where this project is. Maintenance is 
 5. Make sure schema/configuration objects are immutable _or_ make sure changes don't affect reader/writer behavior after creation.
 6. Reorganize unit tests.
 7. Update to the minimal .NET Framework/Standard version supporting needed dependencies.
+8. Remove obsolete code
 
 For the first item, read this blog to get an idea what pipelines are: https://devblogs.microsoft.com/dotnet/system-io-pipelines-high-performance-io-in-net/ Currently, I implemented a simple circular queue class that allows me to read chunks of text from a stream. However, this is home-grown so probably not super efficient.
 
@@ -20,7 +21,7 @@ For the third item, I already allow parsing delimited files without specifying a
 
 I must not have known the term "delimited" when I first started this project. The "SeparatedValue" prefix is soooo long. I feel it's worth a total backward compatibility break just to get away from this horrible name.
 
-Someone recently pointed out I might have allowed configuration options to be changed after-the-fact. I call `Options.Clone()` to avoid this, but it's not fool-proof. For example, anywhere someone gets their hands on an `IOption` object, they have the potential to upcast it to the actual option type and call the setter. Yuck!
+Someone recently pointed out I might have allowed configuration options to be changed after-the-fact. I call `Options.Clone()` to avoid this, but it's not fool-proof. For example, anywhere someone gets their hands on an `IOption` object, they have the potential to upcast it to the actual option type and call the setter. This problem is even more prominent regarding schema objects. Yuck!
 
 I was just writing some new unit tests the other day. To put it plainly, I have no idea where tests belong. The test names don't correspond with the names of what they are testing, or sub-features, at all.
 
