@@ -13,6 +13,8 @@ For the most part, I am really happy with where this project is. Maintenance is 
 7. Update to the minimal .NET Framework/Standard version supporting needed dependencies.
 8. Remove obsolete code
 9. Enable checks for nullable reference types and eliminate all warnings.
+10. Make physical and logic record numbers `long` instead of `int`
+11. Make all `EventArg` classes sealed
 
 For the first item, read this blog to get an idea what pipelines are: https://devblogs.microsoft.com/dotnet/system-io-pipelines-high-performance-io-in-net/ Currently, I implemented a simple circular queue class that allows me to read chunks of text from a stream. However, this is home-grown so probably not super efficient.
 
