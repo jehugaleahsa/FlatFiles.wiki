@@ -18,6 +18,7 @@ For the most part, I am really happy with where this project is. Maintenance is 
 12. Create an abstract base class for numeric column definitions.
 13. Create an abstract base class for temporal column definitions.
 14. Make `Window` sealed
+15. Create generic and non-generic `IPropertyMapping` interface.
 
 For the first item, read this blog to get an idea what pipelines are: https://devblogs.microsoft.com/dotnet/system-io-pipelines-high-performance-io-in-net/ Currently, I implemented a simple circular queue class that allows me to read chunks of text from a stream. However, this is home-grown so probably not super efficient.
 
