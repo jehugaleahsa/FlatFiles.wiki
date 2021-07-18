@@ -6,7 +6,7 @@ For the most part, I am really happy with where this project is. Maintenance is 
 
 1. Switch to .NET pipelines to replace the circular queue implementation.
 2. Rework the type mapping code emission logic.
-3. Expose a unopinionated separated value parser that just returns `string[]`.
+3. Expose a un-opinionated separated value parser that just returns `string[]`.
 4. Rename classes containing `SeparatedValue` with `Delimited`. So, for example, `SeparatedValueReader` would become `DelimitedReader`.
 5. Make sure schema/configuration objects are immutable _or_ make sure changes don't affect reader/writer behavior after creation.
 6. Reorganize unit tests.
@@ -15,6 +15,7 @@ For the most part, I am really happy with where this project is. Maintenance is 
 9. Enable checks for nullable reference types and eliminate all warnings.
 10. Make physical and logic record numbers `long` instead of `int`
 11. Make all `EventArg` classes sealed
+12. Create a abstract base class for numeric column definitions.
 
 For the first item, read this blog to get an idea what pipelines are: https://devblogs.microsoft.com/dotnet/system-io-pipelines-high-performance-io-in-net/ Currently, I implemented a simple circular queue class that allows me to read chunks of text from a stream. However, this is home-grown so probably not super efficient.
 
